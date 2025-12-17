@@ -98,12 +98,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({ role, playerNumber, onReveal
   });
 
   return (
-    <TouchableOpacity
-      onPress={!revealed ? handleReveal : undefined}
-      disabled={revealed}
-      activeOpacity={0.9}
-      style={styles.container}
-    >
+    <View style={styles.container}>
       <Animated.View
         style={[
           styles.cardWrapper,
@@ -122,37 +117,44 @@ export const RoleCard: React.FC<RoleCardProps> = ({ role, playerNumber, onReveal
               transform: [{ rotateY: frontRotation }],
             },
           ]}
+          pointerEvents={revealed ? 'none' : 'auto'}
         >
-          <LinearGradient
-            colors={['#2a2a2a', '#1a1a1a']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.card}
+          <TouchableOpacity
+            onPress={handleReveal}
+            activeOpacity={0.9}
+            style={styles.touchableArea}
           >
-            <View style={styles.content}>
-              <Text style={styles.playerNumber}>بازیکن {playerNumber}</Text>
-              <View style={styles.hiddenState}>
-                <Text style={styles.tapText}>ضربه بزنید برای نمایش نقش</Text>
-                <Animated.Text
-                  style={[
-                    styles.icon,
-                    {
-                      transform: [
-                        {
-                          translateY: flipAnim.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [0, -10],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  👆
-                </Animated.Text>
+            <LinearGradient
+              colors={['#2a2a2a', '#1a1a1a']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.card}
+            >
+              <View style={styles.content}>
+                <Text style={styles.playerNumber}>بازیکن {playerNumber}</Text>
+                <View style={styles.hiddenState}>
+                  <Text style={styles.tapText}>ضربه بزنید برای نمایش نقش</Text>
+                  <Animated.Text
+                    style={[
+                      styles.icon,
+                      {
+                        transform: [
+                          {
+                            translateY: flipAnim.interpolate({
+                              inputRange: [0, 1],
+                              outputRange: [0, -10],
+                            }),
+                          },
+                        ],
+                      },
+                    ]}
+                  >
+                    👆
+                  </Animated.Text>
+                </View>
               </View>
-            </View>
-          </LinearGradient>
+            </LinearGradient>
+          </TouchableOpacity>
         </Animated.View>
 
         {/* Back side */}
@@ -165,6 +167,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({ role, playerNumber, onReveal
               transform: [{ rotateY: backRotation }],
             },
           ]}
+          pointerEvents={revealed ? 'auto' : 'none'}
         >
           <LinearGradient
             colors={teamColor}
@@ -192,7 +195,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({ role, playerNumber, onReveal
           </LinearGradient>
         </Animated.View>
       </Animated.View>
-    </TouchableOpacity>
+    </View>
   );
 };
 
@@ -218,6 +221,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     backfaceVisibility: 'hidden',
+  },
+  touchableArea: {
+    width: '100%',
   },
   cardBack: {
     top: 0,
